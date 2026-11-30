@@ -217,31 +217,31 @@ async function scan(
 
     shadow.innerHTML = `<style>
       *{box-sizing:border-box}
-      .popup{display:flex;flex-direction:column;width:100%;max-height:min(760px,calc(100vh - 24px));overflow:hidden;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#f8fafc;box-shadow:0 12px 36px #0009;font:13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      .popup{display:flex;flex-direction:column;width:100%;max-height:min(760px,calc(100vh - 24px));overflow:hidden;border:1px solid #111111;border-radius:4px;background:#ffffff;color:#111111;box-shadow:0 12px 32px #0000002e;font:13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
       .header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
       .title{font-size:15px;font-weight:750;letter-spacing:.01em}
-      .close{border:0;background:transparent;color:#cbd5e1;font-size:22px;line-height:1;cursor:pointer;padding:2px 4px}
-      .status{flex:none;padding:0 16px 12px;color:#facc15;min-height:20px}
-      .results{flex:1 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #334155;border-bottom:1px solid #334155;scrollbar-color:#475569 #0f172a}
-      .row{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.6fr);gap:12px;align-items:start;padding:10px 16px;border-bottom:1px solid #293548}
+      .close{border:0;background:transparent;color:#555555;font-size:22px;line-height:1;cursor:pointer;padding:2px 4px}
+      .status{flex:none;padding:0 16px 12px;color:#6b1420;min-height:20px}
+      .results{flex:1 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;scrollbar-color:#b5b5b5 #ffffff}
+      .row{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(0,1.6fr);gap:12px;align-items:start;padding:10px 16px;border-bottom:1px solid #eeeeee}
       .row:last-child{border-bottom:0}
       .town{min-width:0;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
       .slot{min-width:0;line-height:1.45;white-space:normal;word-break:normal;overflow-wrap:normal}
-      .time{appearance:none;display:block;width:100%;margin:0;border:0;background:transparent;padding:0;color:#4ade80;font:inherit;font-weight:650;line-height:1.45;text-align:left;white-space:normal;word-break:normal;overflow-wrap:normal;text-decoration:underline;text-decoration-color:#4ade8066;text-underline-offset:3px;cursor:pointer}
-      .time:hover:not(:disabled){color:#86efac;text-decoration-color:#86efac}
+      .time{appearance:none;display:block;width:100%;margin:0;border:0;background:transparent;padding:0;color:#6b1420;font:inherit;font-weight:650;line-height:1.45;text-align:left;white-space:normal;word-break:normal;overflow-wrap:normal;text-decoration:underline;text-decoration-color:#6b142055;text-underline-offset:3px;cursor:pointer}
+      .time:hover:not(:disabled){color:#4a0d16;text-decoration-color:#4a0d16}
       .time:disabled{cursor:wait;opacity:.75}
-      .empty{color:#94a3b8}
-      .blank{padding:22px 16px;color:#94a3b8;text-align:center}
-      .footer{flex:none;padding:12px 16px 14px;background:#111d32}
-      .latest-label{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-      .latest{margin-top:3px;color:#f8fafc;font-weight:650;overflow-wrap:anywhere}
-      .latest span{color:#94a3b8;font-weight:400}
-      .again{margin-top:11px;padding-top:11px;border-top:1px solid #334155}
-      .question{margin-bottom:9px;color:#e2e8f0;font-weight:600}
+      .empty{color:#777777}
+      .blank{padding:22px 16px;color:#777777;text-align:center}
+      .footer{flex:none;padding:12px 16px 14px;background:#f6f6f6}
+      .latest-label{color:#666666;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+      .latest{margin-top:3px;color:#111111;font-weight:650;overflow-wrap:anywhere}
+      .latest span{color:#666666;font-weight:400}
+      .again{margin-top:11px;padding-top:11px;border-top:1px solid #e2e2e2}
+      .question{margin-bottom:9px;color:#111111;font-weight:600}
       .actions{display:flex;gap:8px}
-      .action{border-radius:7px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
-      .primary{border:1px solid #facc15;background:#facc15;color:#172033}
-      .secondary{border:1px solid #475569;background:transparent;color:#e2e8f0}
+      .action{border-radius:3px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+      .primary{border:1px solid #6b1420;background:#6b1420;color:#ffffff}
+      .secondary{border:1px solid #bdbdbd;background:#ffffff;color:#111111}
     </style>
     <section class="popup" role="dialog" aria-label="Sökbot resultat">
       <div class="header"><div class="title">Sökbot</div><button type="button" class="close" id="sb-x" aria-label="Stäng">×</button></div>

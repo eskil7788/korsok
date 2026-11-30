@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Sökbot runs as a bookmarklet inside the user's logged-in Trafikverket tab (src/lib/scanner-script.ts); why: BankID login cannot be automated server-side.
+
+- Full town list lives in src/lib/towns.ts; homepage selection is checkbox-based against it. Why: user supplied the official list.
