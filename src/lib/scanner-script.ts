@@ -34,7 +34,7 @@ async function scan(towns: string[]) {
   if (!opener()) { render("Hittade inte 'Välj provort'. Öppna söksidan (provtyp, fordon valt) och klicka igen."); return; }
 
   for (let i = 0; i < towns.length; i++) {
-    const ort = towns[i];
+    const ort = towns[i]!;
     render(`Söker ${i + 1}/${towns.length}: ${ort} …`);
     const none = () => results.push({ ort, rad1: "Inga lediga tider", rad2: "-" });
     try {
@@ -73,7 +73,7 @@ async function scan(towns: string[]) {
       if (panel && visible(panel)) {
         const col = panel.querySelector(".col-9") as HTMLElement | null;
         const lines = ((col && visible(col) ? col : panel).innerText || "").split("\n").map((s) => s.trim()).filter(Boolean);
-        results.push({ ort, rad1: lines[0] || "Inga lediga tider", rad2: lines[1] || ort });
+        results.push({ ort, rad1: lines[0] ?? "Inga lediga tider", rad2: lines[1] ?? ort });
       } else none();
     } catch { none(); }
     await sleep(300);
