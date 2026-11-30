@@ -39,3 +39,11 @@ describe("bookmarklet", () => {
     expect(bookmarklet).toContain("function appointmentTimestamp");
   });
 });
+
+describe("full panel text", () => {
+  it("formats a date read from the whole result panel", () => {
+    expect(
+      formatAppointment("Bollnäs Onsdag 17 februari 2027 kl. 11:30 Ledig tid Boka", "-"),
+    ).toBe("onsdag 17 feb 2027, 11:30");
+  });
+});

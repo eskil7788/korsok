@@ -112,7 +112,7 @@ export function formatAppointment(rad1: string, rad2: string) {
   }
 
   if (time && !first.includes(time[0])) return `${first}, ${time[0]}`;
-  return first;
+  return first.length > 60 ? `${first.slice(0, 60)}…` : first;
 }
 
 export function appointmentTimestamp(appointment: string) {
@@ -322,11 +322,17 @@ async function scan(
       const panel = $("#results-desktop .panel");
       if (panel && visible(panel)) {
         const col = panel.querySelector(".col-9") as HTMLElement | null;
-        const lines = ((col && visible(col) ? col : panel).innerText || "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        return { ort, rad1: lines[0] ?? "Inga lediga tider", rad2: lines[1] ?? "-" };
+        // Read every text node so the full "onsdag 17 feb 2027, 11:30" is captured,
+        // however the site splits it into elements or lines.
+        const root = col && visible(col) ? col : panel;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const parts: string[] = [];
+        while (walker.nextNode()) {
+          const t = (walker.currentNode.textContent || "").replace(/\s+/g, " ").trim();
+          if (t) parts.push(t);
+        }
+        const full = parts.join(" ").trim();
+        return { ort, rad1: full || "Inga lediga tider", rad2: "-" };
       }
       return none();
     } catch {
