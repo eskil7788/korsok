@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Sökbot runs as a bookmarklet inside the user's logged-in Trafikverket tab (src/lib/scanner-script.ts); why: BankID login cannot be automated server-side.

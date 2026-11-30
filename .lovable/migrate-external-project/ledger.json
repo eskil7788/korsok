@@ -1,0 +1,6 @@
+[
+ {"capability":"code","source":"Main.py (local Python Playwright script)","outcome":"rebuilt as web page that generates a bookmarklet running the same scan inside the user's logged-in Trafikverket tab","status":"implemented","next_action":"user tests bookmarklet on fp.trafikverket.se"},
+ {"capability":"schema/records/auth","source":"none","outcome":"not applicable","status":"verified","next_action":"none"},
+ {"capability":"BankID session","source":"persistent Firefox profile","outcome":"user's own browser session is used","status":"accepted","next_action":"none"},
+ {"capability":"verification on live Trafikverket site","source":"DOM selectors","outcome":"cannot be tested without BankID","status":"pending","next_action":"user runs it"}
+]
