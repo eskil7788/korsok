@@ -195,12 +195,12 @@ async function scan(
 
   const render = (status: string) => {
     const previousScroll = shadow.querySelector(".results")?.scrollTop ?? 0;
-    let latest: { ort: string; date: string; timestamp: number } | null = null;
+    let earliest: { ort: string; date: string; timestamp: number } | null = null;
     for (const result of results) {
       const date = formatDate(result.rad1, result.rad2);
       const timestamp = getTimestamp(date);
-      if (timestamp !== null && (!latest || timestamp > latest.timestamp))
-        latest = { ort: result.ort, date, timestamp };
+      if (timestamp !== null && (!earliest || timestamp < earliest.timestamp))
+        earliest = { ort: result.ort, date, timestamp };
     }
 
     const rows = results
@@ -248,8 +248,8 @@ async function scan(
       <div class="status" aria-live="polite">${escapeHtml(status)}</div>
       <div class="results">${rows || '<div class="blank">Lediga tider visas här.</div>'}</div>
       <footer class="footer">
-        <div class="latest-label">Senaste lediga tid</div>
-        <div class="latest">${latest ? `${escapeHtml(latest.date)} <span>· ${escapeHtml(latest.ort)}</span>` : "–"}</div>
+        <div class="latest-label">Tidigast lediga tid</div>
+        <div class="latest">${earliest ? `${escapeHtml(earliest.date)} <span>· ${escapeHtml(earliest.ort)}</span>` : "–"}</div>
         ${finished && !running ? `<div class="again"><div class="question">Vill du söka igen?</div><div class="actions"><button type="button" class="action primary" id="sb-again">Sök igen</button><button type="button" class="action secondary" id="sb-close">Stäng</button></div></div>` : ""}
       </footer>
     </section>`;
