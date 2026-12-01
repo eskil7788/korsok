@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sökbot" },
+      { title: "KörSök" },
       {
         name: "description",
         content: "Sök igenom många provorter efter lediga körprov på en gång.",
       },
-      { name: "author", content: "Sökbot" },
-      { property: "og:title", content: "Sökbot – lediga provtider hos Trafikverket" },
+      { name: "author", content: "KörSök" },
+      { property: "og:title", content: "KörSök – lediga provtider hos Trafikverket" },
       {
         property: "og:description",
         content: "Sök igenom många provorter efter lediga körprov på en gång.",
@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" }, { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,

@@ -243,8 +243,8 @@ async function scan(
       .primary{border:1px solid #6b1420;background:#6b1420;color:#ffffff}
       .secondary{border:1px solid #bdbdbd;background:#ffffff;color:#111111}
     </style>
-    <section class="popup" role="dialog" aria-label="Sökbot resultat">
-      <div class="header"><div class="title">Sökbot</div><button type="button" class="close" id="sb-x" aria-label="Stäng">×</button></div>
+    <section class="popup" role="dialog" aria-label="KörSök resultat">
+      <div class="header"><div class="title">KörSök</div><button type="button" class="close" id="sb-x" aria-label="Stäng">×</button></div>
       <div class="status" aria-live="polite">${escapeHtml(status)}</div>
       <div class="results">${rows || '<div class="blank">Lediga tider visas här.</div>'}</div>
       <footer class="footer">
