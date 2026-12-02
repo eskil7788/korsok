@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULT_TOWNS, buildBookmarklet } from "../lib/scanner-script";
 import { ALL_TOWNS } from "../lib/towns";
 import logo from "../assets/korsok-logo.png.asset.json";
+import heroMap from "../assets/korsok-karta.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,37 +57,6 @@ function Section({
   );
 }
 
-const SLOGAN = "Sök flera orter med ett klick";
-
-function Typewriter() {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(SLOGAN.length);
-      return;
-    }
-    let i = 0;
-    let id: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      i += 1;
-      setN(i);
-      if (i < SLOGAN.length) id = setTimeout(tick, 55);
-    };
-    id = setTimeout(tick, 500);
-    return () => clearTimeout(id);
-  }, []);
-  const done = n >= SLOGAN.length;
-  return (
-    <p className="mt-8 min-h-[2em] text-xl text-muted-foreground sm:text-2xl" aria-label={SLOGAN}>
-      <span aria-hidden="true">{SLOGAN.slice(0, n)}</span>
-      <span
-        aria-hidden="true"
-        className={`ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.15em] bg-primary ${done ? "caret" : ""}`}
-      />
-    </p>
-  );
-}
-
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -133,25 +103,53 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="snap-section relative flex min-h-svh flex-col items-center justify-center px-5 text-center">
-        <img
-          src={logo.url}
-          alt="KörSök"
-          width={1774}
-          height={887}
-          className="w-full max-w-[min(90vw,640px)] select-none mix-blend-multiply"
-          draggable={false}
-        />
-        <Typewriter />
-        <button
-          type="button"
-          onClick={() => document.getElementById("orter")?.scrollIntoView({ behavior: "smooth" })}
-          className="mt-10 rounded-sm bg-brand-green px-8 py-3.5 text-base font-semibold text-brand-green-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] active:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
-        >
-          Kom igång
-        </button>
-        <div className="absolute bottom-8 h-10 w-px bg-border" aria-hidden="true" />
+      <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur-sm">
+        <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between px-5 sm:px-8">
+          <a href="/" aria-label="KörSök startsida" className="shrink-0">
+            <img src={logo.url} alt="KörSök" width={1774} height={887} className="h-16 w-auto mix-blend-multiply" draggable={false} />
+          </a>
+          <button
+            type="button"
+            onClick={() => document.getElementById("orter")?.scrollIntoView({ behavior: "smooth" })}
+            className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            Kom igång
+          </button>
+        </div>
       </header>
+
+      <section className="px-5 pt-16 pb-20 text-center sm:pt-24">
+        <h1 className="mx-auto max-w-5xl text-5xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+          <span className="block text-foreground">Sök flera orter</span>
+          <span className="block text-primary">med ett klick</span>
+        </h1>
+        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Letar du efter en ledig tid för körprov? Med KörSök kan du söka på flera orter samtidigt och
+          få en överblick över alla tillgängliga tider. Spara tid och slipp söka ort för ort!
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
+          <button
+            type="button"
+            onClick={() => document.getElementById("orter")?.scrollIntoView({ behavior: "smooth" })}
+            className="rounded-sm bg-brand-green px-8 py-3.5 text-base font-semibold text-brand-green-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
+          >
+            Kom igång
+          </button>
+          <a href="#instruktioner" className="font-semibold text-foreground underline underline-offset-4">
+            Så fungerar det
+          </a>
+        </div>
+        <div className="relative mx-auto mt-16 max-w-5xl">
+          <div className="absolute -inset-6 -z-0 rounded-[2rem] bg-primary/20 blur-3xl" aria-hidden="true" />
+          <img
+            src={heroMap.url}
+            alt="Karta med provorter och KörSöks resultatruta med lediga tider"
+            width={2000}
+            height={1333}
+            className="relative w-full rounded-2xl border border-border shadow-2xl"
+          />
+        </div>
+      </section>
 
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
         <Section
@@ -233,7 +231,7 @@ function Index() {
               Sök provtider ({towns.length} orter)
             </a>
         </Section>
-        <Section step="03" title="Kör sökningen">
+        <Section id="instruktioner" step="03" title="Kör sökningen">
             <ol className="list-decimal space-y-2 pl-5 text-muted-foreground marker:text-primary">
               <li>
                 Öppna{" "}
