@@ -108,13 +108,6 @@ function Index() {
           <a href="/" aria-label="KörSök startsida" className="shrink-0">
             <img src={logo.url} alt="KörSök" width={1774} height={887} className="h-16 w-auto mix-blend-multiply" draggable={false} />
           </a>
-          <button
-            type="button"
-            onClick={() => document.getElementById("orter")?.scrollIntoView({ behavior: "smooth" })}
-            className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Kom igång
-          </button>
         </div>
       </header>
 
@@ -135,9 +128,6 @@ function Index() {
           >
             Kom igång
           </button>
-          <a href="#instruktioner" className="font-semibold text-foreground underline underline-offset-4">
-            Så fungerar det
-          </a>
         </div>
         <div className="relative mx-auto mt-16 max-w-5xl">
           <div className="absolute -inset-6 -z-0 rounded-[2rem] bg-primary/20 blur-3xl" aria-hidden="true" />
